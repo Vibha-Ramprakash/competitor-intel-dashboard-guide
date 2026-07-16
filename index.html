@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competitor Radar · Setup Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--cream:#F5F0E8;--warm:#E8DFD3;--white:#FFF;--dark:#2D2320;--mid:#6E6058;
+--berry:#A8174A;--pink:#F2B8C6;--gingham:#E8A0A0;--sage:#6B8856;--dark-sage:#3D5230;--burgundy:#7A1B1B;
+--font-display:'Playfair Display',Georgia,serif;--font-body:'DM Sans',-apple-system,sans-serif;
+--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-full:999px;
+--shadow-card:0 2px 12px rgba(45,35,32,.06);--shadow-lift:0 4px 20px rgba(45,35,32,.10);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:var(--cream);color:var(--dark);line-height:1.6;min-height:100vh}
+h1,h2,h3{font-family:var(--font-display);color:var(--dark);line-height:1.18}
+h1{font-size:30px;font-weight:800}h2{font-size:20px;font-weight:700}h3{font-size:15px;font-weight:700}
+p{font-size:13.5px;color:var(--mid)}
+.app{max-width:900px;margin:0 auto;padding:28px 24px 70px}
+.topnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.navbtn{padding:8px 16px;border-radius:var(--radius-full);font-size:12px;font-weight:700;text-decoration:none;border:1.5px solid var(--warm);background:var(--white);color:var(--mid);transition:all .15s}
+.navbtn:hover{border-color:var(--berry);color:var(--berry)}
+.navbtn.active{background:var(--dark);color:var(--cream);border-color:var(--dark)}
+.navbtn.demo{background:var(--berry);color:#fff;border-color:var(--berry)}
+.navbtn.demo:hover{opacity:.88;color:#fff}
+.badge{display:inline-flex;align-items:center;gap:7px;background:var(--white);border:1.5px solid var(--berry);color:var(--berry);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 13px;border-radius:var(--radius-full)}
+.badge::before{content:'';width:6px;height:6px;background:var(--berry);border-radius:50%}
+.divider{width:48px;height:3px;background:var(--berry);border-radius:2px;margin:11px 0 8px}
+.lead{font-size:14px;color:var(--mid);max-width:680px}
+.lead b{color:var(--dark)}
+.ribbon{margin:18px 0 0;background:#FDF6EC;border:1px solid #EAD9BC;border-left:5px solid #C99A4B;border-radius:var(--radius-md);padding:13px 16px;font-size:12.5px;color:#6B5A3E}
+.ribbon b{color:#4A3D28}
+.loop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 0;background:var(--white);border:1px solid var(--warm);border-radius:var(--radius-lg);padding:16px}
+.loop .node{background:var(--cream);border:1.5px solid var(--gingham);border-radius:var(--radius-md);padding:8px 13px;font-size:12px;font-weight:700;color:var(--dark)}
+.loop .node small{display:block;font-size:10px;font-weight:600;color:var(--mid)}
+.loop .arr{color:var(--berry);font-weight:700}
+.loop .node.final{background:var(--dark);color:var(--cream);border-color:var(--dark)}
+.loop .node.final small{color:var(--pink)}
+section{margin-top:34px}
+.sec-kicker{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--berry);margin-bottom:4px}
+.costgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}
+.costcard{background:var(--white);border:1px solid var(--warm);border-radius:var(--radius-lg);padding:16px;box-shadow:var(--shadow-card)}
+.costcard h3{margin-bottom:8px}
+.costcard.free h3{color:var(--sage)}
+.costcard.paid h3{color:var(--burgundy)}
+.costcard li{font-size:12.5px;color:var(--mid);margin:6px 0 6px 16px}
+.costcard li b{color:var(--dark)}
+.card{background:var(--white);border:1px solid var(--warm);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-card);margin-top:14px}
+.card.accent-berry{border-left:5px solid var(--berry)}
+.card.accent-sage{border-left:5px solid var(--sage)}
+.card.accent-burg{border-left:5px solid var(--burgundy)}
+.stepnum{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--berry);color:#fff;font-weight:700;font-size:13px;margin-right:9px;flex:none}
+.stephead{display:flex;align-items:center;margin-bottom:10px}
+.clickpath{background:var(--cream);border:1px solid var(--warm);border-radius:var(--radius-md);padding:10px 14px;font-size:12.5px;margin:10px 0;color:var(--dark)}
+.clickpath b{color:var(--berry)}
+ol.steps{margin:8px 0 0 18px}
+ol.steps li{font-size:13px;color:var(--mid);margin:7px 0}
+ol.steps li b{color:var(--dark)}
+.promptcard{background:var(--dark);border-radius:var(--radius-md);padding:16px;margin-top:12px;position:relative}
+.promptcard .plabel{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);margin-bottom:8px}
+.promptcard pre{white-space:pre-wrap;font-family:'SF Mono',Menlo,monospace;font-size:11.8px;line-height:1.65;color:#EDE5DA;max-height:340px;overflow:auto}
+.copybtn{position:absolute;top:12px;right:12px;background:transparent;border:1.5px solid rgba(242,184,198,.5);color:var(--pink);font-family:var(--font-body);font-size:10.5px;font-weight:700;padding:5px 11px;border-radius:var(--radius-sm);cursor:pointer;transition:all .15s}
+.copybtn:hover{background:var(--pink);color:var(--dark)}
+.tag{display:inline-block;padding:2px 9px;border-radius:5px;font-size:10px;font-weight:700;margin-left:6px;vertical-align:2px}
+.tag-free{background:#F1F4EF;color:var(--sage);border:1px solid #C8D9BE}
+.tag-paid{background:#FDF0F0;color:var(--burgundy);border:1px solid #E8C0C0}
+.tag-native{background:#FDF0F4;color:var(--berry);border:1px solid var(--gingham)}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}
+.explain .ex{background:var(--white);border:1px dashed var(--gingham);border-radius:var(--radius-md);padding:14px;font-size:12.5px;color:var(--mid)}
+.explain .ex b{color:var(--berry);display:block;margin-bottom:3px;font-size:13px}
+.toolkit a{color:var(--berry);font-weight:600;text-decoration:none}
+.toolkit a:hover{text-decoration:underline}
+.toolkit li{font-size:12.5px;color:var(--mid);margin:8px 0 8px 16px}
+.toolkit li b{color:var(--dark)}
+.honest{background:var(--white);border:1px solid var(--warm);border-left:5px solid var(--burgundy);border-radius:var(--radius-md);padding:14px 16px;margin-top:14px}
+.honest h3{color:var(--burgundy);margin-bottom:6px;font-size:14px}
+.honest li{font-size:12.5px;color:var(--mid);margin:5px 0 5px 16px}
+.cta{background:var(--dark);border-radius:var(--radius-lg);padding:26px;margin-top:36px;color:#C8BDB8}
+.cta h2{color:var(--cream)}
+.cta p{color:#C8BDB8;font-size:13px;margin-top:6px;max-width:560px}
+.cta a{display:inline-block;margin-top:14px;background:var(--berry);color:#fff;font-weight:700;font-size:13px;padding:11px 22px;border-radius:var(--radius-sm);text-decoration:none}
+.cta a:hover{opacity:.88}
+.foot{margin-top:26px;font-size:11px;color:var(--mid);text-align:center}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--dark);color:var(--cream);padding:12px 18px;border-radius:var(--radius-md);font-size:13px;box-shadow:var(--shadow-lift);transform:translateY(80px);opacity:0;transition:all .3s;z-index:60}
+.toast.show{transform:none;opacity:1}
+@media(max-width:700px){.costgrid,.explain{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topnav">
+    <a class="navbtn demo" href="intel.html">▶ View the demo dashboard</a>
+    <a class="navbtn active" href="#">Setup Guide</a>
+    <a class="navbtn" href="#master">Skip to the one-paste prompt</a>
+  </div>
+
+  <div class="badge">Setup Guide · runs inside Claude</div>
+  <h1 style="margin-top:12px">Competitor Radar</h1>
+  <div class="divider"></div>
+  <p class="lead">Four skills that watch your competitors for you: their <b>websites</b>, their <b>gaps</b>, their <b>content</b> and their <b>reviews</b>. One board that opens with a brief: only what changed, and what to do about it. This guide sets it up from zero, no coding, in about 30 minutes.</p>
+
+  <div class="ribbon"><b>Read this first.</b> The demo dashboard uses a fictional brand (FLORE) with illustrative numbers; your radar fills with your real competitors. Two honesty rules baked into every prompt below: Claude must <b>never invent a number</b> (anything it cannot verify gets marked "verify"), and every finding must carry a <b>link to its source</b>. Scheduled tasks only run while your computer is awake with Claude open, so pick a time you are usually online.</div>
+
+  <div class="loop">
+    <span class="node">1 · The Profiler<small>their websites, diffed</small></span>
+    <span class="arr">→</span>
+    <span class="node">2 · The Gap Finder<small>their offer vs yours</small></span>
+    <span class="arr">→</span>
+    <span class="node">3 · The Shadow<small>everything they post</small></span>
+    <span class="arr">→</span>
+    <span class="node">4 · The Eavesdropper<small>every review, themed</small></span>
+    <span class="arr">→</span>
+    <span class="node final">The Radar<small>brief + your moves, weekly</small></span>
+  </div>
+
+  <!-- COST -->
+  <section>
+    <div class="sec-kicker">What it costs</div>
+    <h2>Mostly free. One small paid piece.</h2>
+    <div class="costgrid">
+      <div class="costcard free">
+        <h3>Free</h3>
+        <ul>
+          <li><b>Firecrawl</b> free tier: enough monthly credits to crawl a handful of competitor sites weekly</li>
+          <li><b>Claude web search</b>: the fallback when a scraper is not connected</li>
+          <li><b>Marketing skills</b> from GitHub (open source, MIT)</li>
+          <li><b>Scheduled Tasks</b>: built into Claude</li>
+        </ul>
+      </div>
+      <div class="costcard paid">
+        <h3>Paid, but small</h3>
+        <ul>
+          <li><b>Apify</b>: the review + Instagram comment scrapers. Starts with free monthly credit; a weekly pull on 3 competitors typically costs a few dollars a month</li>
+          <li>Skip it at the start: the Eavesdropper prompt has a web-search fallback that reads public review pages directly</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 1 -->
+  <section>
+    <div class="sec-kicker">Step 1 · 10 minutes</div>
+    <div class="card accent-berry">
+      <div class="stephead"><span class="stepnum">1</span><h2>Create the project and connect the tools</h2></div>
+      <ol class="steps">
+        <li>Open <b>claude.ai</b> → <b>Projects</b> → <b>New project</b> → name it <b>"Competitor Radar"</b>.</li>
+        <li><b>Connect Firecrawl</b> (site crawling): create a free account at firecrawl.dev and copy your API key. Then in Claude: <span class="clickpath"><b>Settings → Connectors → Add custom connector</b> → follow the hosted-server instructions on the firecrawl-mcp-server GitHub page (linked in the toolkit below), pasting in your key.</span></li>
+        <li><b>Connect Apify</b> (reviews + Instagram comments, optional at the start): sign up at apify.com, then add <b>mcp.apify.com</b> the same way: <span class="clickpath"><b>Settings → Connectors → Add custom connector</b> → paste the Apify MCP URL and sign in when prompted.</span></li>
+        <li><b>Add the skills</b>: open the marketingskills repo (toolkit below), download these four skill folders and add their files to your project's knowledge: <b>competitor-profiling</b>, <b>competitors</b>, <b>social</b>, <b>customer-research</b>. Then tell Claude in your first message: "Follow the skill files in this project."</li>
+      </ol>
+    </div>
+    <div class="explain">
+      <div class="ex"><b>What is an MCP connector?</b>A plug that lets Claude use an outside tool itself. Firecrawl gives Claude a web crawler; Apify gives it ready-made scrapers for Instagram, Trustpilot, Amazon and more.</div>
+      <div class="ex"><b>What is a skill?</b>A folder of instructions that teaches Claude a professional playbook, like how a strategist profiles a competitor. You add it once; Claude applies it every run.</div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section>
+    <div class="sec-kicker">Step 2 · the first scan</div>
+    <div class="card accent-sage">
+      <div class="stephead"><span class="stepnum">2</span><h2>Run the baseline: assume you have never done this before</h2></div>
+      <p>The first run is not a diff, it is the foundation. Claude profiles each competitor from scratch: what they do, what they sell, what they do not offer, and where you can win. Every later run compares against this file.</p>
+      <div class="promptcard">
+        <div class="plabel">Paste this first · the baseline scan</div>
+        <pre id="p-baseline">You are my competitor intelligence unit. Follow the competitor-profiling skill in this project.
+
+MY BUSINESS: {your brand name, website, what you sell, your prices}
+COMPETITORS I KNOW: {2 to 4 competitor URLs}
+Also find 2 to 4 more competitors yourself by searching who else sells what I sell, and clearly label them "found by you" vs "given by me".
+
+This is our FIRST scan, so build the baseline:
+1. Crawl each competitor site with Firecrawl (use web search if Firecrawl is not connected).
+2. For each competitor produce a profile: what they do, what they sell (products, prices, plans), what they do NOT offer, their positioning in one line, and their 3 biggest recent callouts (new products, price moves, claims).
+3. End each profile with "Where I can win": 2 or 3 openings based on what they lack.
+4. Save everything as competitor-baseline.md in this project. Mark anything you could not verify as "verify" instead of guessing, and link the source page for every claim.</pre>
+        <button class="copybtn" onclick="cp('p-baseline')">⧉ Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section>
+    <div class="sec-kicker">Step 3 · the four skills</div>
+    <h2>One prompt per skill. Run them in order.</h2>
+
+    <div class="card accent-berry">
+      <h3>Skill 1 · The Profiler <span class="tag tag-free">Firecrawl · free tier</span></h3>
+      <p style="margin-top:4px">Re-crawls their sites on every run and diffs against the baseline: new price, new products, new design, removed claims. Each change is flagged as a threat, a watch, or an opening for you.</p>
+      <div class="promptcard">
+        <div class="plabel">The weekly re-crawl</div>
+        <pre id="p-profiler">Run the Profiler. Re-crawl every competitor site with Firecrawl and diff against competitor-baseline.md.
+
+Report ONLY what changed since last run: prices (show old → new), new or removed products, new pages, changed claims, redesigns, hiring signals.
+Classify each change: THREAT (they moved against me), WATCH (worth tracking), OPENING (their mistake or retreat I can use).
+Update the baseline file with the new state and today's date. Link the exact page for every change. If nothing changed for a competitor, say so, do not pad.</pre>
+        <button class="copybtn" onclick="cp('p-profiler')">⧉ Copy</button>
+      </div>
+    </div>
+
+    <div class="card accent-berry">
+      <h3>Skill 2 · The Gap Finder <span class="tag tag-free">built from the crawl</span></h3>
+      <p style="margin-top:4px">Folds everything the Profiler found into one table: their offer against yours, row by row, with a verdict per row and the exact gap nobody serves.</p>
+      <div class="promptcard">
+        <div class="plabel">The gap table</div>
+        <pre id="p-gap">Run the Gap Finder. Follow the competitors skill. Using competitor-baseline.md plus this week's Profiler run:
+
+1. Build ONE table comparing my offer to every competitor: price, product range, key features, guarantees, subscription terms, availability, and anything my category cares about.
+2. Give each row a verdict: I win / they win / contested, with one line of why.
+3. Then name THE UNDERSERVED GAP: the combination of things nobody else offers together that I do (or could). Be specific enough to put on a homepage.
+4. For every "they win" row, suggest one counter-move I can execute in under a week.
+Mark unverified cells "verify". No invented numbers.</pre>
+        <button class="copybtn" onclick="cp('p-gap')">⧉ Copy</button>
+      </div>
+    </div>
+
+    <div class="card accent-berry">
+      <h3>Skill 3 · The Shadow <span class="tag tag-paid">Apify · free credit, then paid</span></h3>
+      <p style="margin-top:4px">Pulls everything they post across Instagram, TikTok, YouTube, Reddit and press. Not just charts: posting trends over 14/30/90 days, the actual top posts with links and captions, and a strategy one-pager per competitor that ends with your counter.</p>
+      <div class="promptcard">
+        <div class="plabel">Content trends + the strategy one-pager</div>
+        <pre id="p-shadow">Run the Shadow. Follow the social skill. Use Apify scrapers where connected (Instagram posts + profiles); use web search for TikTok, YouTube, Reddit and press if no scraper is connected.
+
+For each competitor:
+1. POSTING TRENDS: posts per platform for the last 14, 30 and 90 days, so I can see where they are ramping up or going quiet.
+2. TOP POSTS: their 3 best posts of the last 30 days, each with a LINK, the caption, the format, engagement numbers if public, and one line on why it worked.
+3. FLOPS: their 2 weakest recent posts and why they failed.
+4. A 30-DAY MARKETING STRATEGY ONE-PAGER: who they are talking to, their positioning, their content mix, their funnel (post → where it sends people), what is winning for them, what keeps failing, their predicted next move, and MY COUNTER-STRATEGY in 3 concrete moves.
+Every claim links its source post. If a platform is unscrapeable, say "could not access", never estimate.</pre>
+        <button class="copybtn" onclick="cp('p-shadow')">⧉ Copy</button>
+      </div>
+    </div>
+
+    <div class="card accent-berry">
+      <h3>Skill 4 · The Eavesdropper <span class="tag tag-paid">Apify · with a free fallback</span></h3>
+      <p style="margin-top:4px">Reads every review and Instagram comment, split by source, then bundles complaints into stable themes you can track over time: Flavour, Packaging, Subscription, Price, Service. A rising complaint theme at a competitor is a move for you.</p>
+      <div class="promptcard">
+        <div class="plabel">Reviews, themed and trended</div>
+        <pre id="p-ears">Run the Eavesdropper. Follow the customer-research skill. Pull each competitor's reviews via Apify scrapers (Trustpilot, Amazon, Google reviews, Instagram comments). If Apify is not connected, read their public review pages via web search instead and say which sources you could and could not reach.
+
+For each competitor:
+1. BY SOURCE: how many reviews read on Amazon / Trustpilot / Google / their own site / Instagram comments, with the average sentiment per source.
+2. THEMES: bundle every complaint into stable themes (Flavour or product, Packaging, Subscription or billing, Price, Service, Delivery). Per theme: mention count, whether it is rising or steady vs the last 6 weeks, and 2 short evidence excerpts WITH LINKS.
+3. LOVED: the top 2 things their customers praise (what I should not attack head-on).
+4. MY MOVES: for each rising complaint theme, one concrete counter-move for my brand.
+Keep a running eavesdropper-history.md so theme trends stay comparable week to week. Real quotes only, linked. Never fabricate a review.</pre>
+        <button class="copybtn" onclick="cp('p-ears')">⧉ Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section>
+    <div class="sec-kicker">Step 4 · the board</div>
+    <div class="card accent-sage">
+      <div class="stephead"><span class="stepnum">4</span><h2>Build your radar dashboard</h2></div>
+      <p>One HTML file that opens with the brief and holds the deep dives. Green cards are openings to act on, red cards are threats. Every finding carries a "copy the prompt that does it" button so the board turns straight into execution.</p>
+      <div class="promptcard">
+        <div class="plabel">The dashboard build</div>
+        <pre id="p-dash">Build my Competitor Radar as ONE self-contained HTML file from this week's four skill runs. Requirements:
+
+1. A collapsible "This week's brief" panel at the top: red cards for threats, green cards for opportunities and gaps, plus "Your moves", a persistent numbered action list.
+2. Four deep-dive tabs in this order: Profiler (per-competitor change flags with old → new), Gap Finder (the table + the underserved gap callout with a "claim this gap" button), Shadow (posting-trend chart with a 14/30/90 day selector per platform, top posts with captions + links, and each competitor's strategy one-pager), Eavesdropper (review source filter: Amazon / Trustpilot / Google / own site / Instagram; theme cards with mention counts, 6-week trend lines and evidence excerpts).
+3. CONNECTED ACTIONS: claiming a gap, targeting a complaint theme or countering a content pattern must add a move to the brief and each move gets a copy button holding the full prompt that executes it.
+4. Working print/PDF button, localStorage so my moves persist, and one small footer note naming which numbers are live vs still demo.
+5. Style: warm cream background, serif display headings, one accent color, no external libraries.
+Use only the real data from this week's runs; label anything unverified.</pre>
+        <button class="copybtn" onclick="cp('p-dash')">⧉ Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASTER -->
+  <section id="master">
+    <div class="sec-kicker">Or skip everything above</div>
+    <div class="card accent-burg">
+      <div class="stephead"><span class="stepnum">★</span><h2>The one-paste master prompt</h2></div>
+      <p>Everything in this guide in a single message. Claude builds the whole unit in five stages and pauses for your yes after each, so you stay in control. Fill the two brackets, paste, done.</p>
+      <div class="promptcard">
+        <div class="plabel">Build it all for me</div>
+        <pre id="p-master">You are my competitor intelligence unit. Work in 5 stages and PAUSE for my approval after each stage. Follow the skill files in this project if present. Two hard rules for every stage: never invent a number (mark unverifiable things "verify"), and link the source for every finding.
+
+MY BUSINESS: {brand, website, what you sell, your prices}
+COMPETITORS: {2 to 4 URLs} , and find 2 to 4 more yourself, labelled "found by you".
+
+STAGE 1 · BASELINE: crawl each competitor (Firecrawl if connected, else web search). Profile each: what they do, sell, do not offer, prices, positioning, 3 recent callouts, and "where I can win". Save as competitor-baseline.md.
+
+STAGE 2 · GAP TABLE: one table, their offer vs mine, verdict per row, then name the exact underserved gap nobody serves, plus a counter-move for every row they win.
+
+STAGE 3 · SHADOW: pull their public content (Apify for Instagram if connected, web search otherwise): posting trends per platform over 14/30/90 days, top 3 posts each with links + captions + why they worked, 2 flops, and a 30-day strategy one-pager per competitor ending with my 3-move counter-strategy.
+
+STAGE 4 · EAVESDROPPER: read their reviews by source (Amazon, Trustpilot, Google, own site) and Instagram comments. Bundle complaints into stable themes (Flavour, Packaging, Subscription, Price, Service) with mention counts, 6-week trend, 2 linked evidence excerpts each, and one counter-move per rising theme. Start eavesdropper-history.md for future trend tracking.
+
+STAGE 5 · THE RADAR: build one self-contained HTML dashboard: collapsible brief (red threat cards, green opportunity cards), persistent "Your moves" list where every move has a copy button holding its execution prompt, the four deep-dive tabs, a 14/30/90 day trend selector, review source filters, theme trend lines, print button, localStorage. Label anything that is not verified.
+
+After stage 5, tell me exactly what to schedule weekly and which stages Apify would improve.</pre>
+        <button class="copybtn" onclick="cp('p-master')">⧉ Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section>
+    <div class="sec-kicker">Step 5 · autopilot</div>
+    <div class="card accent-sage">
+      <div class="stephead"><span class="stepnum">5</span><h2>Schedule it: one task, every Monday</h2></div>
+      <div class="clickpath"><b>Settings → Scheduled Tasks → New task</b> → paste the prompt below → set Monday, a time you are usually at your computer → Save.</div>
+      <div class="promptcard">
+        <div class="plabel">The weekly scheduled task</div>
+        <pre id="p-sched">Run my full Competitor Radar: Profiler diff vs baseline, Gap Finder table refresh, Shadow content trends + strategy updates, Eavesdropper review themes with 6-week trends. Then rebuild the radar dashboard HTML with a fresh brief: only what changed and what I should do about it, threats in red, opportunities in green, with an execution prompt on every move. Never invent numbers, link every source, and end with the 3 moves that matter most this week.</pre>
+        <button class="copybtn" onclick="cp('p-sched')">⧉ Copy</button>
+      </div>
+      <p style="margin-top:10px;font-size:12px">Honest note: scheduled tasks run only while your computer is awake and Claude is open. Weekly beats daily here, it also keeps your usage well inside limits.</p>
+    </div>
+  </section>
+
+  <!-- TOOLKIT -->
+  <section class="toolkit">
+    <div class="sec-kicker">The toolkit</div>
+    <h2>Everything named above, verified real</h2>
+    <p style="margin-top:6px">Star counts checked 16 Jul 2026, they move daily.</p>
+    <ul>
+      <li><b><a href="https://github.com/coreyhaines31/marketingskills">coreyhaines31/marketingskills</a></b> · 40,181★ <span class="tag tag-free">free · MIT</span> · the flagship skill pack. You use 4 of its 47 skills: competitor-profiling, competitors, social, customer-research.</li>
+      <li><b><a href="https://github.com/firecrawl/firecrawl-mcp-server">firecrawl/firecrawl-mcp-server</a></b> · 6,973★ <span class="tag tag-free">free tier</span> · the official Firecrawl connector, powers the Profiler's crawls and diffs.</li>
+      <li><b><a href="https://github.com/apify/apify-mcp-server">apify/apify-mcp-server</a></b> · 1,982★ <span class="tag tag-paid">paid · free credit</span> · the official Apify connector: Instagram, Trustpilot, Amazon and Google review scrapers for the Shadow and the Eavesdropper.</li>
+      <li><b><a href="https://github.com/alirezarezvani/claude-skills">alirezarezvani/claude-skills</a></b> · 22,631★ <span class="tag tag-free">free</span> · optional: a 345-skill pack if you want research and ops skills beyond marketing.</li>
+      <li><b>Claude Scheduled Tasks + web search</b> <span class="tag tag-native">native</span> · no install, already in your Claude.</li>
+    </ul>
+    <div class="honest">
+      <h3>What this system will not do</h3>
+      <ul>
+        <li>It cannot read private data: locked accounts, their sales numbers, their ad spend. It reads what is public, which is plenty.</li>
+        <li>Instagram and TikTok limit scraping; some weeks a source returns nothing. The prompts make Claude say "could not access" instead of guessing.</li>
+        <li>Review counts and trends are only as complete as the sources reached. That is why every number links its source.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- START SMALL -->
+  <section>
+    <div class="card">
+      <h3>Start smallest</h3>
+      <p style="margin-top:4px">No connectors, no skills, 2 minutes: paste the <b>baseline prompt</b> from Step 2 with just ONE competitor URL. Claude will do it all with web search. If the profile it returns makes you say "I did not know that", set up the rest.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h2>Want it set up with you, on your real competitors?</h2>
+    <p>I do paid working sessions where we build this live on your business: your competitors, your connectors, your first brief, done before we hang up. You keep everything, and your data never leaves your machine.</p>
+    <a href="https://vibha.is/taking-meetings">Book a session ↗</a>
+  </div>
+
+  <div class="foot">Competitor Radar · one of the AI systems at @vibha.in.progress · demo dashboard: intel.html (same folder)</div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+function cp(id){
+ const txt=document.getElementById(id).textContent;
+ const done=()=>{const t=document.getElementById('toast');t.textContent='Copied · paste into Claude';t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400);};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,()=>fb(txt,done));}else fb(txt,done);
+}
+function fb(txt,done){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+</script>
+</body>
+</html>
